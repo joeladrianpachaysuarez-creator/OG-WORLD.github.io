@@ -1,0 +1,64 @@
+---
+import '../styles/globals.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonical?: string;
+}
+
+const {
+  title = 'OG WORLD — Agencia de Transformación Digital',
+  description = 'Diseñamos páginas web que venden y automatizamos tus redes sociales 24/7. Resultados en 30 días o no pagas.',
+  image = 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=85',
+  canonical = 'https://ogworld.com/',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="agencia digital, diseño web, automatización redes sociales, SEO, marketing digital" />
+    <meta name="author" content="OG WORLD" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#c9a84c" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content="OG WORLD — Transformación Digital" />
+    <meta property="og:description" content="Diseñamos páginas web que venden y automatizamos tus redes sociales 24/7. 30 días o no pagas." />
+    <meta property="og:image" content={image} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OG WORLD — Transformación Digital" />
+    <meta name="twitter:description" content="Webs que venden. Redes que trabajan solas. 30 días o no pagas." />
+    <meta name="twitter:image" content={image} />
+
+    <!-- Security -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

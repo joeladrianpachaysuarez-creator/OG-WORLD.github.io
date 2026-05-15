@@ -1,0 +1,407 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GlobeCanvas from '../components/GlobeCanvas.tsx';
+
+const WA      = 'https://wa.me/593983585401';
+const WA_DIAG = `${WA}?text=Hola%20OG%20World%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20gratis`;
+const WA_CONS = `${WA}?text=Hola%20OG%20World%2C%20quiero%20mi%20consulta%20estrat%C3%A9gica%20gratis`;
+
+const services = [
+  { num: '01', title: 'Web de Alto Impacto',     text: 'Diseño que convierte visitantes en clientes desde el primer scroll.' },
+  { num: '02', title: 'Redes Automatizadas',      text: 'Contenido programado y gestión completa sin que toques nada.' },
+  { num: '03', title: 'SEO & Visibilidad',        text: 'Posicionamiento para ser encontrado antes que tu competencia.' },
+  { num: '04', title: 'Identidad de Marca',       text: 'Diseño visual que transmite autoridad y confianza inmediata.' },
+  { num: '05', title: 'Embudos de Venta',         text: 'Flujos automáticos que llevan al prospecto hasta la compra.' },
+  { num: '06', title: 'Reportes & Métricas',      text: 'Dashboard mensual con datos claros de tu crecimiento real.' },
+];
+
+const industries = [
+  { ico: '🏥', name: 'Clínicas & Salud',         desde: 'desde $399' },
+  { ico: '🏠', name: 'Inmobiliarias',             desde: 'desde $499' },
+  { ico: '🍽️', name: 'Restaurantes',              desde: 'desde $299' },
+  { ico: '🛒', name: 'E-commerce',                desde: 'desde $599' },
+  { ico: '⚖️', name: 'Coaches & Profesionales',  desde: 'desde $399' },
+];
+
+const steps = [
+  { n: '01', title: 'Diagnóstico',  text: 'Analizamos tu negocio y competencia sin filtros para encontrar exactamente qué te está costando clientes.' },
+  { n: '02', title: 'Estrategia',   text: 'Plan exclusivo para tu industria. No hay plantillas — cada cliente recibe una hoja de ruta única.' },
+  { n: '03', title: 'Ejecución',    text: 'Construimos, configuramos y automatizamos todo con precisión. Cada pixel tiene propósito.' },
+  { n: '04', title: 'Crecimiento',  text: 'Medimos, optimizamos y escalamos. Reportes claros cada mes para que veas exactamente cómo creces.' },
+];
+
+const stats = [
+  { num: '+300%', label: 'Tráfico orgánico' },
+  { num: '12×',   label: 'Retorno de inversión' },
+  { num: '240+',  label: 'Proyectos entregados' },
+  { num: '98%',   label: 'Clientes que renuevan' },
+];
+
+const plans = [
+  {
+    name: 'Esencial', featured: false, badge: null,
+    price: '100', priceOld: '299', discount: '50% OFF',
+    note: 'Oferta de lanzamiento · precio normal $299',
+    features: ['Página web profesional', 'SEO básico on-page', 'Gestión 1 red social', '8 publicaciones/mes', 'Reporte mensual'],
+  },
+  {
+    name: 'Crecimiento', featured: true, badge: 'Más popular',
+    price: '599', priceOld: null, discount: null,
+    note: 'Para negocios que quieren escalar rápido',
+    features: ['Web + landing pages ilimitadas', 'SEO avanzado + Google Ads', '3 redes sociales gestionadas', 'Automatización completa', 'Reportes semanales'],
+  },
+  {
+    name: 'Dominio Total', featured: false, badge: null,
+    price: '999', priceOld: null, discount: null,
+    note: 'Para marcas que quieren liderar el mercado',
+    features: ['Ecosistema digital completo', 'Todas las redes gestionadas', 'Embudos de venta avanzados', 'Gerente de cuenta dedicado', 'Estrategia de branding total'],
+  },
+];
+
+const testimonials = [
+  { quote: 'En 3 meses triplicamos las consultas entrantes sin gastar más en publicidad.', initials: 'MR', name: 'Marcos Rodríguez',  role: 'CEO — Constructora Horizonte' },
+  { quote: 'Mi clínica publica contenido de calidad todos los días sin que yo me preocupe por nada.', initials: 'AL', name: 'Dra. Andrea López', role: 'Directora — Clínica Sonrisa' },
+  { quote: 'Pasamos de la página 4 a los primeros en Google en 60 días. Ventas online +180%.', initials: 'JS', name: 'Javier Suárez',     role: 'Fundador — TiendaMax' },
+  { quote: 'No contratas una agencia. Contratas un equipo que se obsesiona con tus resultados.', initials: 'CP', name: 'Carolina Peña',     role: 'CMO — El Origen Brand' },
+];
+
+const faqs = [
+  { q: '¿Cuánto tiempo tarda en verse resultados?',                    a: 'La mayoría de clientes notan un aumento de tráfico y consultas en las primeras 4 a 8 semanas. Para SEO, resultados sólidos se consolidan entre 60 y 90 días. Las automatizaciones de redes funcionan desde el primer mes.' },
+  { q: '¿Necesito tener experiencia técnica o conocimientos digitales?', a: 'Para nada. Nos encargamos de todo: diseño, desarrollo, configuración, contenido y reportes. Tú solo apruebas y disfrutas los resultados.' },
+  { q: '¿Hay permanencia mínima o contratos largos?',                   a: 'No. Trabajamos mes a mes. Si no ves resultados en 30 días, no te cobramos ese período. Creemos en retener clientes por resultados, no por cláusulas.' },
+  { q: '¿Trabajan con negocios de cualquier tamaño?',                   a: 'Sí. Desde emprendedores y pymes hasta empresas establecidas. Adaptamos la estrategia y el plan a tu etapa y presupuesto actuales.' },
+  { q: '¿Qué diferencia a OG WORLD de otras agencias digitales?',       a: 'Nos obsesionamos con métricas reales: tráfico, conversiones y ventas, no con métricas de vanidad. Cada decisión está orientada a tu retorno de inversión.' },
+];
+---
+
+<BaseLayout>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <a href="#hero" class="logo">
+      <div class="logo-dot"></div>
+      OG WORLD
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#industrias">Industrias</a>
+      <a href="#planes">Planes</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href={WA_DIAG} target="_blank" rel="noopener noreferrer" class="nav-cta">
+      Agendar diagnóstico →
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile nav -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menú móvil">
+    <a href="#servicios">Servicios</a>
+    <a href="#industrias">Industrias</a>
+    <a href="#planes">Planes</a>
+    <a href="#faq">FAQ</a>
+    <a href={WA_DIAG} target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Agendar diagnóstico →</a>
+  </nav>
+
+  <!-- ── MAIN ── -->
+  <main>
+
+    <!-- 1. HERO -->
+    <section id="hero">
+      <div class="hero-content">
+        <div class="hero-eyebrow reveal">Agencia de Transformación Digital · 2016</div>
+
+        <h1 class="hero-h1 reveal reveal-d1">
+          Tu marca<br>merece <em>dominar</em><br>internet.
+        </h1>
+
+        <p class="hero-sub reveal reveal-d2">
+          Diseñamos webs que convierten y automatizamos tus redes 24/7 —
+          mientras tú construyes lo que de verdad importa.
+        </p>
+
+        <div class="hero-btns reveal reveal-d3">
+          <a href={WA_DIAG} target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Diagnóstico gratis →
+          </a>
+          <a href="#servicios" class="btn-outline">
+            Ver servicios
+          </a>
+        </div>
+
+        <div class="hero-stats reveal reveal-d4">
+          <div class="hero-stat">
+            <strong>240+</strong><span>Proyectos</span>
+          </div>
+          <div class="hero-stat">
+            <strong>98%</strong><span>Satisfacción</span>
+          </div>
+          <div class="hero-stat">
+            <strong>12×</strong><span>ROI promedio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Globe -->
+      <div class="hero-globe">
+        <div class="globe-gold-glow"></div>
+        <GlobeCanvas client:only="react" id="heroGlobe" camZ={3.8} />
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        Explorar <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICIOS -->
+    <section id="servicios" class="alt">
+      <div class="services-header">
+        <div class="section-label reveal">La solución</div>
+        <h2 class="reveal reveal-d1">Presencia digital <em>poderosa</em><br>en piloto automático.</h2>
+        <p class="reveal reveal-d2">Sistemas y estrategias que trabajan por ti las 24 horas, los 7 días de la semana.</p>
+      </div>
+
+      <div class="services-grid">
+        {services.map((s, i) => (
+          <div class="service-item reveal" style={`transition-delay:${i * 0.07}s`}>
+            <div class="service-num">{s.num}</div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. INDUSTRIAS -->
+    <section id="industrias">
+      <div class="industries-header">
+        <div class="section-label reveal">¿Para quién?</div>
+        <h2 class="reveal reveal-d1">Negocios que<br><em>transformamos</em></h2>
+      </div>
+
+      <div class="industries-list">
+        {industries.map((ind, i) => (
+          <div class="industry-item reveal" style={`transition-delay:${i * 0.08}s`}>
+            <div class="industry-ico">{ind.ico}</div>
+            <h3>{ind.name}</h3>
+            <div class="industry-desde">{ind.desde}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. PROCESO -->
+    <section id="proceso" class="alt">
+      <div class="process-header">
+        <div class="section-label reveal">Cómo trabajamos</div>
+        <h2 class="reveal reveal-d1">De cero a digital<br>en <em>4 semanas.</em></h2>
+      </div>
+
+      <div class="process-steps">
+        {steps.map((s, i) => (
+          <div class="process-step reveal" style={`transition-delay:${i * 0.1}s`}>
+            <div class="step-dot"></div>
+            <div class="step-num">{s.n}</div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 5. RESULTADOS -->
+    <section id="resultados">
+      <div class="results-intro">
+        <div class="section-label reveal">Resultados</div>
+        <h2 class="reveal reveal-d1">Números que<br><em>hablan solos.</em></h2>
+      </div>
+
+      <div class="results-grid">
+        {stats.map((s, i) => (
+          <div class="result-item reveal" style={`transition-delay:${i * 0.08}s`}>
+            <strong>{s.num}</strong>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 6. PLANES -->
+    <section id="planes" class="alt">
+      <div class="plans-header">
+        <div class="section-label reveal">Inversión</div>
+        <h2 class="reveal reveal-d1">Elige tu <em>plan</em></h2>
+        <p class="reveal reveal-d2">Sin contratos eternos. Resultados en 30 días o no pagas.</p>
+      </div>
+
+      <div class="plans-grid">
+        {plans.map((p, i) => (
+          <div class={`plan-item reveal${p.featured ? ' featured' : ''}`} style={`transition-delay:${i * 0.1}s`}>
+            {p.badge && <div class="plan-badge">{p.badge}</div>}
+            <div class="plan-name">{p.name}</div>
+            <div class="plan-price-row">
+              {p.priceOld && <span class="plan-price-old">${p.priceOld}</span>}
+              <span class="plan-price"><sup>$</sup>{p.price}</span>
+              {p.discount && <span class="plan-discount">{p.discount}</span>}
+            </div>
+            <div class="plan-note">{p.note} · <em style="color:var(--muted);font-style:normal;">/mes</em></div>
+            <ul class="plan-features">
+              {p.features.map(f => <li>{f}</li>)}
+            </ul>
+            <a href={WA_DIAG} target="_blank" rel="noopener noreferrer"
+               class={p.featured ? 'btn-primary' : 'btn-outline'}>
+              Empezar ahora →
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 7. TESTIMONIOS -->
+    <section id="testimonios">
+      <div class="testimonials-header">
+        <div class="section-label reveal">Lo que dicen</div>
+        <h2 class="reveal reveal-d1">Clientes que<br><em>crecieron.</em></h2>
+      </div>
+
+      <div class="testimonials-grid">
+        {testimonials.map((t, i) => (
+          <div class="testimonial-item reveal" style={`transition-delay:${i * 0.09}s`}>
+            <blockquote>"{t.quote}"</blockquote>
+            <div class="testi-author">
+              <div class="testi-avatar">{t.initials}</div>
+              <div>
+                <strong>{t.name}</strong>
+                <span>{t.role}</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section id="faq" class="alt">
+      <div class="faq-header">
+        <div class="section-label reveal">Preguntas frecuentes</div>
+        <h2 class="reveal reveal-d1">Todo lo que<br>necesitas <em>saber.</em></h2>
+      </div>
+
+      <div class="faq-list">
+        {faqs.map((f, i) => (
+          <div class="faq-item reveal" style={`transition-delay:${i * 0.06}s`}>
+            <button class="faq-q" aria-expanded="false">
+              {f.q}
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a" role="region">
+              <p>{f.a}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 9. CTA FINAL -->
+    <section id="cta">
+      <div class="cta-tag reveal">Sin riesgo · 30 días de garantía</div>
+      <h2 class="reveal reveal-d1">30 días<br>o no <em>pagas.</em></h2>
+      <p class="cta-sub reveal reveal-d2">
+        Si en 30 días no ves resultados reales en tu negocio, no te cobramos.
+        Sin letras pequeñas, sin excusas.
+      </p>
+      <div class="cta-btns reveal reveal-d3">
+        <a href={WA_DIAG} target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Agendar diagnóstico gratis →
+        </a>
+        <a href={WA_CONS} target="_blank" rel="noopener noreferrer" class="btn-outline">
+          WhatsApp →
+        </a>
+      </div>
+      <p class="cta-trust reveal reveal-d4">
+        Primera consulta estratégica · 100% gratis · Respuesta en menos de 2 horas
+      </p>
+    </section>
+
+    <!-- 10. FOOTER -->
+    <footer>
+      <div class="footer-logo">OG WORLD</div>
+      <p class="footer-copy">© 2025 OG WORLD · Agencia de Transformación Digital</p>
+    </footer>
+
+  </main>
+
+  <!-- WhatsApp float -->
+  <a class="wa-float" href={WA_DIAG} target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    💬
+  </a>
+
+</BaseLayout>
+
+<script>
+  // ── SCROLL REVEAL ──
+  const revealEls = document.querySelectorAll<HTMLElement>('.reveal');
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealEls.forEach(el => io.observe(el));
+
+  // ── FAQ ACCORDION ──
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item')!;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+
+  // ── MOBILE MENU ──
+  const toggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  toggle?.addEventListener('click', () => {
+    mobileNav?.classList.toggle('open');
+  });
+  mobileNav?.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileNav.classList.remove('open'));
+  });
+
+  // ── CUSTOM CURSOR (desktop only) ──
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  if (cursor && ring && window.matchMedia('(pointer:fine)').matches) {
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+      ring.style.left   = e.clientX + 'px';
+      ring.style.top    = e.clientY + 'px';
+    });
+    document.querySelectorAll('a,button').forEach(el => {
+      el.addEventListener('mouseenter', () => { ring.style.transform = 'translate(-50%,-50%) scale(1.7)'; });
+      el.addEventListener('mouseleave', () => { ring.style.transform = 'translate(-50%,-50%) scale(1)'; });
+    });
+  }
+
+  // ── HEADER SCROLL SHADOW ──
+  const header = document.querySelector('header')!;
+  window.addEventListener('scroll', () => {
+    header.style.background = window.scrollY > 40
+      ? 'rgba(5,5,5,0.92)'
+      : 'rgba(5,5,5,0.72)';
+  }, { passive: true });
+</script>
