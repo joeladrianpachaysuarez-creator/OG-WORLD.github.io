@@ -174,9 +174,9 @@ export default function GlobeCanvas({ id, className = '', camZ = 3.8, opacity = 
     loader.load(TEX.clouds, (t) => { if (globe) addClouds(t); });
 
     function resize() {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      if (canvas.width !== w || canvas.height !== h) {
+      const w = canvas!.clientWidth;
+      const h = canvas!.clientHeight;
+      if (canvas!.width !== w || canvas!.height !== h) {
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
