@@ -159,6 +159,28 @@ const faqs = [
       </div>
     </section>
 
+    <!-- MARQUEE TICKER -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-inner">
+        <span class="marquee-t">Web de Alto Impacto</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">SEO & Visibilidad</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">240+ Proyectos Entregados</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">Redes Automatizadas 24/7</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">12× Retorno de Inversión</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">Embudos de Venta</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">Resultados en 30 días</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">98% Clientes que Renuevan</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">Web de Alto Impacto</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">SEO & Visibilidad</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">240+ Proyectos Entregados</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">Redes Automatizadas 24/7</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">12× Retorno de Inversión</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">Embudos de Venta</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">Resultados en 30 días</span><span class="marquee-d">◆</span>
+        <span class="marquee-t">98% Clientes que Renuevan</span><span class="marquee-d">◆</span>
+      </div>
+    </div>
+
     <!-- 2. SERVICIOS -->
     <section id="servicios" class="alt">
       <div class="services-header">
@@ -169,7 +191,7 @@ const faqs = [
 
       <div class="services-grid">
         {services.map((s, i) => (
-          <div class="service-item reveal" style={`transition-delay:${i * 0.07}s`}>
+          <div class="service-item reveal" style={`transition-delay:${(i * 0.07).toFixed(2)}s`}>
             <div class="service-num">{s.num}</div>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
@@ -187,7 +209,7 @@ const faqs = [
 
       <div class="industries-list">
         {industries.map((ind, i) => (
-          <div class="industry-item reveal" style={`transition-delay:${i * 0.08}s`}>
+          <div class="industry-item reveal" style={`transition-delay:${(i * 0.08).toFixed(2)}s`}>
             <div class="industry-ico">{ind.ico}</div>
             <h3>{ind.name}</h3>
             <div class="industry-desde">{ind.desde}</div>
@@ -205,7 +227,7 @@ const faqs = [
 
       <div class="process-steps">
         {steps.map((s, i) => (
-          <div class="process-step reveal" style={`transition-delay:${i * 0.1}s`}>
+          <div class="process-step reveal" style={`transition-delay:${(i * 0.1).toFixed(2)}s`}>
             <div class="step-dot"></div>
             <div class="step-num">{s.n}</div>
             <h3>{s.title}</h3>
@@ -224,7 +246,7 @@ const faqs = [
 
       <div class="results-grid">
         {stats.map((s, i) => (
-          <div class="result-item reveal" style={`transition-delay:${i * 0.08}s`}>
+          <div class="result-item reveal" style={`transition-delay:${(i * 0.08).toFixed(2)}s`}>
             <strong>{s.num}</strong>
             <span>{s.label}</span>
           </div>
@@ -242,7 +264,7 @@ const faqs = [
 
       <div class="plans-grid">
         {plans.map((p, i) => (
-          <div class={`plan-item reveal${p.featured ? ' featured' : ''}`} style={`transition-delay:${i * 0.1}s`}>
+          <div class={`plan-item reveal${p.featured ? ' featured' : ''}`} style={`transition-delay:${(i * 0.1).toFixed(2)}s`}>
             {p.badge && <div class="plan-badge">{p.badge}</div>}
             <div class="plan-name">{p.name}</div>
             <div class="plan-price-row">
@@ -272,7 +294,7 @@ const faqs = [
 
       <div class="testimonials-grid">
         {testimonials.map((t, i) => (
-          <div class="testimonial-item reveal" style={`transition-delay:${i * 0.09}s`}>
+          <div class="testimonial-item reveal" style={`transition-delay:${(i * 0.09).toFixed(2)}s`}>
             <blockquote>"{t.quote}"</blockquote>
             <div class="testi-author">
               <div class="testi-avatar">{t.initials}</div>
@@ -295,7 +317,7 @@ const faqs = [
 
       <div class="faq-list">
         {faqs.map((f, i) => (
-          <div class="faq-item reveal" style={`transition-delay:${i * 0.06}s`}>
+          <div class="faq-item reveal" style={`transition-delay:${(i * 0.06).toFixed(2)}s`}>
             <button class="faq-q" aria-expanded="false">
               {f.q}
               <span class="faq-icon">+</span>
@@ -310,6 +332,7 @@ const faqs = [
 
     <!-- 9. CTA FINAL -->
     <section id="cta">
+      <div class="cta-bg-num" aria-hidden="true">30</div>
       <div class="cta-tag reveal">Sin riesgo · 30 días de garantía</div>
       <h2 class="reveal reveal-d1">30 días<br>o no <em>pagas.</em></h2>
       <p class="cta-sub reveal reveal-d2">

@@ -1,5 +1,12 @@
 import { useEffect, useRef } from 'react';
-import * as THREE from 'three';
+import {
+  Scene, WebGLRenderer, PerspectiveCamera,
+  BufferGeometry, BufferAttribute, Points, PointsMaterial,
+  AmbientLight, DirectionalLight, Vector3,
+  SphereGeometry, Mesh, ShaderMaterial, TextureLoader,
+  MeshPhongMaterial, BackSide,
+  type Texture,
+} from 'three';
 
 const TEX = {
   day:    'https://unpkg.com/three-globe@2.30.0/example/img/earth-blue-marble.jpg',
@@ -87,16 +94,16 @@ export default function GlobeCanvas({ id, className = '', camZ = 3.8, opacity = 
     const canvas = ref.current;
     if (!canvas) return;
 
-    const scene = new THREE.Scene();
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    const scene = new Scene();
+    const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.setClearColor(0x000000, 0);
 
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    const camera = new PerspectiveCamera(38, 1, 0.1, 100);
     camera.position.z = camZ;
 
     const R = 1.0;
-    const loader = new THREE.TextureLoader();
+    const loader = new TextureLoader();
     loader.crossOrigin = 'anonymous';
 
     // Stars
@@ -110,35 +117,35 @@ export default function GlobeCanvas({ id, className = '', camZ = 3.8, opacity = 
       starV[i * 3 + 1] = r * sp * Math.sin(theta);
       starV[i * 3 + 2] = r * Math.cos(phi);
     }
-    const starGeo = new THREE.BufferGeometry();
-    starGeo.setAttribute('position', new THREE.BufferAttribute(starV, 3));
-    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.055, transparent: true, opacity: 0.6 })));
+    const starGeo = new BufferGeometry();
+    starGeo.setAttribute('position', new BufferAttribute(starV, 3));
+    scene.add(new Points(starGeo, new PointsMaterial({ color: 0xffffff, size: 0.055, transparent: true, opacity: 0.6 })));
 
     // Lighting — warm gold sun
-    scene.add(new THREE.AmbientLight(0x1a1008, 2.0));
-    const sunLight = new THREE.DirectionalLight(0xfff0d0, 1.1);
+    scene.add(new AmbientLight(0x1a1008, 2.0));
+    const sunLight = new DirectionalLight(0xfff0d0, 1.1);
     sunLight.position.set(5, 1.5, 3);
     scene.add(sunLight);
-    const fillLight = new THREE.DirectionalLight(0x081830, 0.22);
+    const fillLight = new DirectionalLight(0x081830, 0.22);
     fillLight.position.set(-5, -2, -4);
     scene.add(fillLight);
 
-    const sunDir = new THREE.Vector3(5, 1.5, 3).normalize();
-    const earthGeo = new THREE.SphereGeometry(R, 52, 52);
-    let globe: THREE.Mesh | null = null;
-    let cloudMesh: THREE.Mesh | null = null;
-    let dayTex: THREE.Texture | null = null;
-    let specTex: THREE.Texture | null = null;
+    const sunDir = new Vector3(5, 1.5, 3).normalize();
+    const earthGeo = new SphereGeometry(R, 52, 52);
+    let globe: Mesh | null = null;
+    let cloudMesh: Mesh | null = null;
+    let dayTex: Texture | null = null;
+    let specTex: Texture | null = null;
     let built = false;
 
-    function addClouds(t: THREE.Texture) {
-      const cMat = new THREE.MeshPhongMaterial({ map: t, transparent: true, opacity: 0.22, depthWrite: false });
-      cloudMesh = new THREE.Mesh(new THREE.SphereGeometry(R * 1.004, 36, 36), cMat);
+    function addClouds(t: Texture) {
+      const cMat = new MeshPhongMaterial({ map: t, transparent: true, opacity: 0.22, depthWrite: false });
+      cloudMesh = new Mesh(new SphereGeometry(R * 1.004, 36, 36), cMat);
       scene.add(cloudMesh);
     }
 
-    function makeGlobe(day: THREE.Texture, night: THREE.Texture | null, spec: THREE.Texture | null) {
-      const mat = new THREE.ShaderMaterial({
+    function makeGlobe(day: Texture, night: Texture | null, spec: Texture | null) {
+      const mat = new ShaderMaterial({
         uniforms: {
           tDay:   { value: day },
           tNight: { value: night ?? day },
@@ -148,18 +155,18 @@ export default function GlobeCanvas({ id, className = '', camZ = 3.8, opacity = 
         vertexShader:   EARTH_VERT,
         fragmentShader: EARTH_FRAG,
       });
-      globe = new THREE.Mesh(earthGeo, mat);
+      globe = new Mesh(earthGeo, mat);
       scene.add(globe);
 
-      const atmoMat = new THREE.ShaderMaterial({
+      const atmoMat = new ShaderMaterial({
         uniforms:       { uSunDir: { value: sunDir } },
         vertexShader:   ATMO_VERT,
         fragmentShader: ATMO_FRAG,
         transparent:    true,
-        side:           THREE.BackSide,
+        side:           BackSide,
         depthWrite:     false,
       });
-      scene.add(new THREE.Mesh(new THREE.SphereGeometry(R * 1.07, 36, 36), atmoMat));
+      scene.add(new Mesh(new SphereGeometry(R * 1.07, 36, 36), atmoMat));
     }
 
     function tryBuild() {
@@ -169,7 +176,7 @@ export default function GlobeCanvas({ id, className = '', camZ = 3.8, opacity = 
     }
 
     loader.load(TEX.day,    (t) => { dayTex = t; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); tryBuild(); });
-    loader.load(TEX.night,  (t) => { if (globe) (globe.material as THREE.ShaderMaterial).uniforms['tNight'].value = t; });
+    loader.load(TEX.night,  (t) => { if (globe) (globe.material as ShaderMaterial).uniforms['tNight'].value = t; });
     loader.load(TEX.spec,   (t) => { specTex = t; tryBuild(); });
     loader.load(TEX.clouds, (t) => { if (globe) addClouds(t); });
 

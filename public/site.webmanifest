@@ -4,7 +4,7 @@
   "description": "Agencia de Transformación Digital",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080808",
-  "theme_color": "#c9a84c",
-  "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+  "background_color": "#050505",
+  "theme_color": "#C9A35B",
+  "icons": []
 }
